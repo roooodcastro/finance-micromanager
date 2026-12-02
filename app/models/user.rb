@@ -19,9 +19,8 @@ class User < ApplicationRecord
            dependent: :restrict_with_exception, inverse_of: :profile_owner
   has_many :profile_share_invites_received, class_name: 'ProfileShareInvite', inverse_of: :invitee,
            foreign_key: :invitee_email, primary_key: :email, dependent: :restrict_with_exception
-  # rubocop:disable Rails/InverseOf
+  # rubocop:disable-next Rails/InverseOf
   has_many :active_profiles, -> { active }, class_name: 'Profile', dependent: :restrict_with_exception
-  # rubocop:enable Rails/InverseOf
 
   validates :email, presence: true, uniqueness: true
   validates :locale, presence: true, inclusion: { in: I18n.available_locales.map(&:to_s) }

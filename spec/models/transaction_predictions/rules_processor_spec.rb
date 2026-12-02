@@ -11,9 +11,8 @@ RSpec.describe TransactionPredictions::RulesProcessor do
     let(:transaction_name) { 'MyTransaction' }
     let(:allowed_columns) { nil }
 
-    # rubocop:disable RSpec/LetSetup
+    # rubocop:disable-next RSpec/LetSetup
     let!(:transaction_prediction) { create(:transaction_prediction, profile: profile, rules_json: rules_json.to_json) }
-    # rubocop:enable RSpec/LetSetup
 
     let(:rules_json) do
       {

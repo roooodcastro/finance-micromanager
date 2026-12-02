@@ -58,7 +58,7 @@ RSpec.describe ProfilesController do
 
         expect(json_response).to eq(expected_json.merge('id' => new_profile.id))
 
-        expect(new_profile.name).to eq('')
+        expect(new_profile.name).to be_nil
         expect(new_profile.user).to eq(user)
       end
     end
@@ -138,8 +138,7 @@ RSpec.describe ProfilesController do
       let(:params) { { id: profile.id, profile: { currency: nil } } }
 
       let(:expected_json) do
-        CamelizeProps.call('message' => 'Profile "" could not be updated: Currency can\'t be blank, Currency is ' \
-                                        'not included in the list')
+        CamelizeProps.call('message' => 'Profile "" could not be updated: Currency can\'t be blank')
       end
 
       it 'does not update the profile' do
