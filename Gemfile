@@ -3,12 +3,12 @@
 source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '>= 3.4.5', '< 3.5.0'
+ruby '>= 3.4.13', '< 3.5.0'
 
 # Default Rails gems
 gem 'pg', '~> 1.1'
 gem 'puma', '~> 6.0'
-gem 'rails', '~> 8.0.0'
+gem 'rails', '~> 8.1'
 gem 'redis', '~> 5.0'
 
 # Frontend

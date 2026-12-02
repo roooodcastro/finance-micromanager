@@ -8,7 +8,7 @@ module TransactionPredictions
     OPERATOR_EQUALS   = 'equals'
     OPERATORS         = [OPERATOR_CONTAINS, OPERATOR_EQUALS].freeze
 
-    # rubocop:disable Layout/HashAlignment
+    # rubocop:disable-next Layout/HashAlignment
     JSON_SCHEMA = {
       type: 'object',
       properties: {
@@ -39,7 +39,6 @@ module TransactionPredictions
         }
       }
     }.freeze
-    # rubocop:enable Layout/HashAlignment
 
     def initialize(raw_rules_json)
       @raw_rules_json = raw_rules_json

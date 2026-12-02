@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7-labs
 
-ARG RUBY_VERSION=3.4.5
+ARG RUBY_VERSION=3.4.13
 
 FROM ruby:$RUBY_VERSION-slim AS builder
 

@@ -18,9 +18,8 @@ class Category < ApplicationRecord
   has_many :subcategories, dependent: :restrict_with_exception
   has_many :budget_instances, as: :owner, dependent: :restrict_with_exception
 
-  # rubocop:disable Rails/InverseOf
+  # rubocop:disable-next Rails/InverseOf
   has_many :active_subcategories, -> { active }, class_name: 'Subcategory', dependent: :restrict_with_exception
-  # rubocop:enable Rails/InverseOf
 
   enum :category_type, { user: 'user', system: 'system', income: 'income' }, default: 'user'
 
