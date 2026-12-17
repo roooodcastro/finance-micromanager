@@ -9,11 +9,11 @@ default: &default
 
 development:
   <<: *default
-  database: finance_micromanager_development
+  database: <%= ENV.fetch('DATABASE_NAME', 'finance_micromanager_development') %>
 
 test:
   <<: *default
-  database: finance_micromanager_test
+  database: <%= ENV.fetch('DATABASE_NAME', 'finance_micromanager_test') %>
 
 production:
   <<: *default
