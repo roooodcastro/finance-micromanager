@@ -401,6 +401,10 @@
         "month": "Mês",
         "second": "Segundo",
         "year": "Ano"
+      },
+      "relative": {
+        "future": "in %{time}",
+        "past": "%{time} ago"
       }
     },
     "devise": {
@@ -481,6 +485,8 @@
         "aspect_ratio_not_square": "deve ser quadrado (o arquivo atual é %{width}x%{height}px)",
         "aspect_ratio_not_x_y": "deve ser %{authorized_aspect_ratios} (o arquivo atual é %{width}x%{height}px)",
         "attachment_missing": "não tem nenhum arquivo anexado",
+        "audio_missing": "deve ter uma faixa de áudio",
+        "audio_present": "não deve ter uma faixa de áudio",
         "blank": "não pode ficar em branco",
         "confirmation": "não é igual a %{attribute}",
         "confirmation_period_expired": "deve ser confirmada dentro de %{period}, por favor solicite novamente",
