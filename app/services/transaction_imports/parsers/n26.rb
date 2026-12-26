@@ -56,7 +56,7 @@ module TransactionImports
       ].freeze
 
       # Regex to match a transaction block in the N26 statement PDF
-      PDF_TRANSACTION_REGEX  = Regexp.new(ALL_REGEX_PARTS.map(&:source).join)
+      PDF_TRANSACTION_REGEX = Regexp.new(ALL_REGEX_PARTS.map(&:source).join)
 
       def parse_file
         if import.source_file.content_type == 'application/pdf'
@@ -105,7 +105,7 @@ module TransactionImports
       end
 
       def read_csv_file
-        CSV.parse(read_source_file)
+        CSV.parse(read_source_file, encoding: 'ISO8859-1:UTF-8')
       end
 
       def read_pdf_file

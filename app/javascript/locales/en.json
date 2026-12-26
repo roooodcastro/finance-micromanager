@@ -349,6 +349,10 @@
         "month": "Month",
         "second": "Seconds",
         "year": "Year"
+      },
+      "relative": {
+        "future": "in %{time}",
+        "past": "%{time} ago"
       }
     },
     "devise": {
@@ -429,6 +433,8 @@
         "aspect_ratio_not_square": "must be square (current file is %{width}x%{height}px)",
         "aspect_ratio_not_x_y": "must be %{authorized_aspect_ratios} (current file is %{width}x%{height}px)",
         "attachment_missing": "is missing its attachment",
+        "audio_missing": "must have an audio track",
+        "audio_present": "must not have an audio track",
         "blank": "can't be blank",
         "confirmation": "doesn't match %{attribute}",
         "confirmation_period_expired": "needs to be confirmed within %{period}, please request a new one",
