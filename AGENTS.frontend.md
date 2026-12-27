@@ -7,6 +7,8 @@ style, and testing conventions. Everything below lives under `app/javascript/`.
 
 - **Entry point**: `entrypoints/application.js` boots a single `createInertiaApp`, mounting Vue 3 + Pinia +
   Bootstrap once. There is no client-side router — Inertia + Rails routing decide which page renders.
+- **PWA**: the application registers a service worker from `app/javascript/pwa/registerWorker.js`,
+  then uses `ServiceWorkerController` to serve `/service_worker.js` and `/manifest.json`.
 - **Directory layout**:
   - `views/` — top-level page components resolved by Inertia (e.g. `views/transactions/Index.vue` is
     rendered by `render inertia: 'transactions/Index', ...` on the Rails side). Organized by domain,
@@ -45,7 +47,11 @@ export default defineBaseApiStore('transaction', {
 ```
 
 When adding a store for a new resource, start from `defineBaseApiStore` rather than writing CRUD boilerplate
-from scratch, and only add custom `actions`/`getters` for behavior the base store doesn't cover.
+from scratch, and only add custom `actions`/`getters` for behavior the base store doesn't cover. There are some
+standalone store exception to this that use Pinia's `defineStore` directly:
+- `app/javascript/stores/BrowserCacheStore.js`
+- `app/javascript/stores/NotificationStore.js`
+- `app/javascript/stores/ModalStore.js`
 
 ## Components
 
