@@ -10,11 +10,10 @@
   <h1 align="center">Finance MicroManager</h1>
 
   <p align="center">
-    Finance MicroManager is a personal finance management tool designed to allow users in meticulously tracking
-    day-to-day expenses. With a user-friendly interface, this web-based application ensures you have complete control
-    and visibility into your financial life. Input and monitor your expenditures with great detail, allowing you to
-    make informed decisions about your budget, savings, and financial goals. Finance MicroManager provides the tools
-    you need to navigate and manage your finances effectively. Start taking control of your financial future today!
+    Finance MicroManager is a personal finance management tool designed to help users keep track of their day-to-day
+    finances. With a user-friendly interface, you can record expenses and income, organize transactions, and see how
+    your money moves over time. Finance MicroManager provides the tools you need to understand your spending and manage
+    your budgets effectively.
   </p>
 </div>
 
@@ -30,9 +29,15 @@
   <img src="app/javascript/images/screenshots/transactions_landscape.png" alt="Transactions page" height="450px">
 </div>
 
-Tracking your expenses is simple and effective. With the ability to categorize transactions and assign them to specific
-wallets, you can have precise control over your expenses. Categories allow you to separate and analyse spending habits
-and pinpoint areas for improvement, while wallets help you track money across different accounts or purposes.
+Record income and expenses with a name, amount, date, and category. Transactions can also be assigned to a wallet, and
+you can search and filter them by date, category, wallet, and transaction type. When you need to make the same change
+to several transactions, bulk editing lets you update their category or wallet together.
+
+#### Dashboard and spending overview
+
+The dashboard brings together a summary of your transactions, a daily totals chart, category summaries, and recent
+transactions. Choose a date range to explore activity over time, and see your current budget status alongside the rest
+of your finances.
 
 #### Categories and Subcategories
 
@@ -40,42 +45,69 @@ and pinpoint areas for improvement, while wallets help you track money across di
   <img src="app/javascript/images/screenshots/category_car_landscape.png" alt="Category page for car" height="450px">
 </div>
 
-Our category system is designed for flexibility and precision. You can categorise your expenses into broad categories
-like "Food" or "Transportation" and further break them down into subcategories like "Groceries" or "Dining Out". This
-granular approach allows you to optionally capture detailed insights into your spending habits, helping you understand
-where your money goes with clarity and accuracy. In the example above, a category "Car" is broken down into many
-subcategories, allowing you to know whether you're spending more money with fuel, parking, or that fancy new car wax.
+Our category system is designed for flexibility and precision. You can organize transactions into categories like
+"Food" or "Transportation" and break them down further into subcategories like "Groceries" or "Dining Out". Categories
+can be used for expenses or income, and can be marked as favourites for quick access. Category pages show transaction
+activity, summaries, subcategories, and budget information where available.
 
-#### Profiles and Wallets
+#### Wallets and Profiles
 
-*TODO*
+Wallets help you track money across different accounts or purposes. Each wallet has a balance based on its
+transactions, and you can assign transactions to a wallet when recording or importing them.
+
+Profiles keep finances separate, with their own currency, wallets, categories, transactions, and budgets. You can
+create multiple profiles and switch between them, or invite another user to share a profile and manage its finances
+with you.
+
+#### Budgets
+
+Create a budget for a profile or for an individual category. Budgets can use fixed amounts or percentages, and
+category budgets can also use the remaining profile budget. Track spending against each budget, review budget history,
+and carry unused amounts forward when you choose.
+
+#### Bank-statement imports
+
+Import statements from N26, PTSB, and Revolut into a selected wallet. Before applying an import, review the
+transactions and choose whether to import, skip, match, or block each one. The import process can match transactions
+already in your profile, and saved import-name mappings help turn unclear bank descriptions into names that make sense
+to you.
 
 #### Reconciliations
 
-*TODO*
+Reconcile your profile by entering the balance you see for each wallet on a chosen date. Finance MicroManager compares
+those amounts with the balances calculated from transactions and can create a correction transaction when there is a
+difference. Once a reconciliation is finished, transactions before that date are protected from changes that would
+alter the reconciled balance.
 
 #### Transaction Automations
 
-*TODO*
+Set up recurring transactions to be created automatically on a daily, weekly, monthly, or custom schedule. Choose the
+transaction details in advance, set when it should run, and decide how scheduled dates that fall on a weekend should
+be handled.
 
 #### Transaction Autofill
 
-*TODO*
+Create prediction rules with conditions and actions to fill in transaction details as you enter a transaction. For
+example, a rule can recognize a matching transaction name and fill in its category or wallet. These rules can also
+help categorize and name transactions during an import.
 
 #### Other noteworthy features
 
 - Support for English and Brazilian Portuguese languages
-- Mobile-first responsive layout
-- PWA support
+- Light and dark themes
+- Responsive layout for mobile and desktop
+- Progressive Web App support
+- Keyboard shortcuts for common actions
+- Account settings for your name, email, password, default profile, and language
+- Email confirmation, password recovery, and account unlocking
 
 <hr>
 
 ## Self-hosting
 
-You can self-host Finance MicroManager! The project includes a Dockerfile and configuration files tailored to
-be hosted in a Kubernetes cluster, but you can also configure your own deployment and host the project anywhere.
-
-*Further details on this coming soon*
+Finance MicroManager is packaged as a Docker image and deployed to Kubernetes. The release workflow builds and pushes
+the image; see [DEPLOYMENT.md](./DEPLOYMENT.md) for the current deployment process. The deployment script is managed
+outside this repository.
 
 ### Built With
 
@@ -89,52 +121,28 @@ be hosted in a Kubernetes cluster, but you can also configure your own deploymen
 
 * PostgreSQL
 * Redis
+* Ruby version specified in `.ruby-version`
+* Node version specified in `.nvmrc`
 
 ### Installation
 
-*TODO*
+Install the JavaScript dependencies with `yarn install`, then run `bin/setup` to install the gems and prepare the
+database. Make sure PostgreSQL and Redis are running, then start the application with `bin/dev`.
 
 #### Credentials
 
-To configure credentials, copy the contents of `config/credentials/credentials.yml.example` into the corresponding
-environment's credentials file, and change the values accordingly.
+To configure credentials, use `config/credentials/credentials.yml.example` as a reference for the values needed by the
+application, then configure the credentials for your environment.
 
 <hr>
 
-## Roadmap
-
-**This list is non-exhaustive, and does not follow any particular order.**
-
-- [x] Allow for more complex transaction automation schedules
-- [x] Transaction Autofill (create autofill rules to speed up the creation of transactions)
-- [x] Batch importing of transactions
-- [ ] Better insights and statistics in category and wallet page
-- [ ] Authorization management
-- [ ] Admin area
-- [ ] Splitting transactions into multiple sub-transactions of different categories
-- [ ] New Transaction types (transfer between wallets, credit card transactions, etc)
-- [ ] Suggest default categories when creating a new profile
-- [ ] Category/Subcategory translation support
-- [ ] Budgeting support
-- [ ] 50/30/20 (needs/wants/savings) rule tracking and insights
-- [ ] Support more period types other than just month (week, fortnight, quarter, year)
-- [ ] Omniauth authentication
-- [ ] Multi factor authentication
-- [ ] Notification centre
-- [x] Dark Mode
-- [ ] Profile photo support
-- [ ] Stream changes to frontend with ActiveCable
-
-The issue and feature tracking is still not in a public platform, but it will eventually be moved to GitHub Issues.
-
-
 ## Contributing
 
-Contributions are what make the open source community such an amazing place to learn, inspire, and create.
+Contributions are what make open source such an amazing place to learn, inspire, and create.
 Any contributions you make are **greatly appreciated**.
 
-If you want to report a bug, or if you have a suggestion that would make this better, please fork the repo and create
-a pull request. You can also simply open an issue describing the suggestion or bug.
+If you want to report a bug, or if you have a suggestion for a feature, please fork the project and create
+a pull request.
 Don't forget to give the project a star! Thanks again!
 
 1. Fork the Project
@@ -163,4 +171,4 @@ Distributed under the MIT License. See `LICENSE.txt` for more information.
 [kubernetes-shield]: https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white
 [kubernetes-url]: https://kubernetes.io/
 [fontawesome-shield]: https://img.shields.io/badge/Font%20Awesome-528DD7?style=flat-square&logo=fontawesome&logoColor=white
-[fontawesome-url]: https://kubernetes.io/
+[fontawesome-url]: https://fontawesome.com/
