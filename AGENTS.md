@@ -9,18 +9,18 @@ directly.
 
 ## Stack
 
-| Layer      | Technology |
-|------------|------------|
-| Backend    | Ruby 3.4.5, Rails 8.0 |
-| Frontend   | Vue 3 (Options API, some Composition via `setup()`), Pinia, Bootstrap 5 |
+| Layer      | Technology                                                                                         |
+|------------|----------------------------------------------------------------------------------------------------|
+| Backend    | Ruby 3.4, Rails 8.1                                                                                |
+| Frontend   | Node 22, Vue 3 (Options API, some Composition via `setup()`), Pinia, Bootstrap 5                   |
 | Bridge     | Inertia.js (`inertia_rails` gem + `@inertiajs/vue3`) — no separate REST/JSON API layer for the SPA |
-| Routes→JS  | `js_from_routes` gem generates JS API clients from `config/routes.rb` |
-| Database   | PostgreSQL |
-| Jobs/Cache | Sidekiq + sidekiq-scheduler, Redis |
-| Auth       | Devise |
-| Money      | money-rails (`_cents` integer columns wrapped in `Money` objects) |
-| Build      | Vite (`vite_rails` + `vite-plugin-ruby`) |
-| Deploy     | Docker image → Kubernetes (see `DEPLOYMENT.md`) |
+| Routes→JS  | `js_from_routes` gem generates JS API clients from `config/routes.rb`                              |
+| Database   | PostgreSQL                                                                                         |
+| Jobs/Cache | Sidekiq + sidekiq-scheduler, Redis                                                                 |
+| Auth       | Devise                                                                                             |
+| Money      | money-rails (`_cents` integer columns wrapped in `Money` objects)                                  |
+| Build      | Vite (`vite_rails` + `vite-plugin-ruby`)                                                           |
+| Deploy     | Docker image → Kubernetes (see `DEPLOYMENT.md`)                                                    |
 
 ## Architecture
 
@@ -34,21 +34,30 @@ directly.
   when reading or writing domain data.
 - **Domain model** (see `db/schema.rb` for exact columns): `User` → `Profile` → `Wallet`, `Category` /
   `Subcategory`, `Transaction`, `Budget` / `BudgetInstance`, `Reconciliation` (+ `ReconciliationWallet`),
-  `Import` (+ `ImportTransaction` — bank-statement imports), `TransactionAutomation`, `TransactionPrediction`.
+  `Import` (+ `ImportTransaction` — bank-statement imports and `ImportName` mappings),
+  `ProfileShare` / `ProfileShareInvite`, `TransactionAutomation`, and `TransactionPrediction`.
+- **Background work and storage**:
+  - Sidekiq and sidekiq-scheduler handle asynchronous and recurring jobs.
+  - Redis provides caching and Sidekiq storage.
+  - Active Storage uses local storage in test/development, and AWS S3 in production,
+    with credentials read from Rails credentials.
+- **Scheduled jobs**: `config/sidekiq.yml` defines recurring jobs for database backups, transaction automation
+  processing, and monthly budget-instance creation.
 - **Bank-statement imports** are the most extensible subsystem: per-bank parsers (N26, PTSB, Revolut) feed an
   importer/processor pipeline, then confirm/apply actions. See `AGENTS.backend.md` before
   touching anything under `app/services/transaction_imports/`.
 - **i18n**: English and Brazilian Portuguese. Backend translations live in `config/locales/*.<locale>.yml`,
   split by concern (`controllers`, `views`, `active_record`, `mailers`, `devise`). Frontend translations are
   automatically generated from backend ones, and live in `app/javascript/locales/{en,pt-BR}.json`. Never update
-  these directly, as they're generated from the `.yml` ones in `config/locales`.
+  these directly, as they're generated from the `.yml` ones in `config/locales` automatically when running the app in
+  `development` environment.
 
 ## Running it locally
 
 - `bin/setup` — install gems, prepare the DB. Only run this once after a fresh repo clone.
 - `bin/dev` — runs `rails s -b 0.0.0.0` and `bin/vite dev` together (via Foreman/`Procfile.dev`).
 - Requires PostgreSQL and Redis running locally (see `config/database.yml`, `config/redis.yml`).
-- Ruby version pinned via `.ruby-version`, Node via `.nvmrc`.
+- Ruby version is pinned in `.ruby-version`, and Node in `.nvmrc`. Check those files for the exact version number.
 
 ## Tests, lint, and CI
 

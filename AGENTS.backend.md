@@ -8,20 +8,19 @@ architecture, style, and testing conventions.
 Beyond the standard Rails `app/{models,controllers,views,mailers,jobs}`, this codebase adds four extra layers,
 each with an `Application<X>` base class that concrete classes inherit from:
 
-| Folder | Base class | Purpose |
-|---|---|---|
-| `app/services/` | `ApplicationService` | Business logic / side effects. `.call(...)` class method delegates to `new(...).call`. |
-| `app/queries/` | `ApplicationQuery` | Hand-written, parameterized SQL for read-heavy/aggregate queries (see `ApplicationQuery::QueryBind`). `.run(...)` class method. |
-| `app/searches/` | `ApplicationSearch` | Chainable ActiveRecord scope builders driven by request params (e.g. `TransactionSearch`). |
-| `app/serializers/` | `ApplicationSerializer` | Custom JSON shaping beyond a model's own `as_json`. `.from_collection` for arrays. |
+| Folder             | Base class                        | Purpose                                                                                                                                                                                                                 |
+|--------------------|-----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `app/services/`    | `ApplicationService`              | Business logic / side effects. `.call(...)` class method delegates to `new(...).call`.                                                                                                                                  |
+| `app/queries/`     | `ApplicationQuery`                | Hand-written, parameterized SQL for read-heavy/aggregate queries (see `ApplicationQuery::QueryBind`). `.run(...)` class method.                                                                                         |
+| `app/searches/`    | `ApplicationSearch` or standalone | Chainable ActiveRecord scope builders driven by request params. Implementations instantiate with a relation and params, then call `.search`; most concrete searches inherit `ApplicationSearch`, with a few exceptions. |
+| `app/serializers/` | `ApplicationSerializer`           | Custom JSON shaping beyond a model's own `as_json`. `.from_collection` for arrays.                                                                                                                                      |
 
 `app/validators/` holds `ActiveModel::Validator` classes for validation logic shared across models
 (e.g. `TransactionAutomationValidator`).
 
-This "base class + `.call`/`.run` entry point + private helper methods" shape repeats throughout the codebase,
-including in submodules like `app/services/transaction_imports/` (parsers, processors, and import actions all
-follow the same base-class-per-family pattern). Follow it for new services/queries/searches/serializers rather
-than introducing a new shape.
+Services, queries, and serializers follow their documented base-class patterns. Searches are less uniform: follow the
+existing `new(relation, query_params).search` pattern, and check whether the relevant search inherits from
+`ApplicationSearch` before extending it.
 
 Example service:
 
@@ -149,8 +148,9 @@ end
 - **Spec type is inferred from directory** (`infer_spec_type_from_file_location!`) — put a controller spec
   under `spec/controllers/`, a service spec under `spec/services/`, etc., and RSpec Rails wires up the right
   helpers automatically; no need for explicit `type:` metadata.
-- Every `app/<layer>/foo.rb` has a matching `spec/<layer>/foo_spec.rb` — models, controllers, services,
-  queries, searches, serializers, mailers, and validators are all covered. Mirror that when adding new code.
+- Add a matching spec under `spec/<layer>/foo_spec.rb` for models, controllers, services, queries, searches, and
+  serializers. Not every app layer is directly covered: there are no dedicated spec directories or files for validators,
+  for example. These are tested indirectly from their respective `models` tests.
 - **FactoryBot** (`spec/factories/`, one file per model, e.g. `transaction_factory.rb` defines
   `factory :transaction`). Use `sequence(...)`, `association(...)` for related records, and traits for special
   cases (e.g. `:skip_validations`).
