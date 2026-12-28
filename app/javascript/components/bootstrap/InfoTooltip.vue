@@ -22,7 +22,10 @@ export default {
   },
 
   setup() {
-    const iconModules = import.meta.glob('~/images/icons/circle-icon.svg', { as: 'raw', eager: true });
+    const iconModules = import.meta.glob(
+      '~/images/icons/circle-icon.svg',
+      { query: '?raw', eager: true, import: 'default' }
+    );
     const iconSvg = iconModules[Object.keys(iconModules)];
     const iconElement = ref(null);
 
